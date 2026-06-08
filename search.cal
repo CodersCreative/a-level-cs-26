@@ -1,0 +1,52 @@
+import range from std::random;
+
+const search := fn<T>(l : list:<T>, itm : T) -> T? => {
+    for i in len(l) => if l[i] = itm => return some(i);
+    none;
+}
+
+const binary_search := fn<T>(l : list:<T>, itm : T) -> T? => {
+    let mut lower := 0;
+    let mut upper := len(l);
+
+    for lower <= upper => {
+        let middle := (upper - lower).floor_div(2) + lower;
+
+        match {
+          l[middle] = itm => return some(middle),
+          l[middle] > imt => upper := middle - 1,
+          _ => lower := middle + 1,
+        }
+    }
+
+    none;
+}
+
+const print_searches := fn<T>(l : list:<T>, itm : T) => {
+    print(fmt"Searching for {itm} in {l}");
+    
+    match search(l, itm) {
+      .None => print("Not Found"),
+      .Some : val => print("Found index using linear search : " & val)
+    }
+    
+    print(fmt"Searching for {itm} in {l}");
+
+    match search(l, itm) {
+      .None => print("Not Found"),
+      .Some : val => print("Found index using binary search : " & val)
+    }
+}
+
+const random_list := fn(amt : int) -> list:<int> => return [range(0..amt) as! int for i in 0..10];
+
+const main := fn => {
+    let mut target_num := 90;
+
+    let l_num := [10, 90, 30, 50, 60, 100, 300, 40, 70, 90, 100];    
+    print_searches(l_num, target_num);
+
+    let mut target_str := "Hello";
+    let l_str := ["Hello", "Hi", "Morning", "Afternoon", "Hey", "Howdy", "Evening", "Bye"];
+    print_searches(l_str, target_str);
+}
